@@ -34,6 +34,7 @@ class MainWindow:
         self.sync_retail = tk.BooleanVar(value=self.config.get("sync_retail", True))
         self.sync_classic = tk.BooleanVar(value=self.config.get("sync_classic", True))
         self.sync_classic_era = tk.BooleanVar(value=self.config.get("sync_classic_era", True))
+        self.sync_forever = tk.BooleanVar(value=self.config.get("sync_forever", True))
         self.auto_sync = tk.BooleanVar(value=self.config.get("auto_sync", True))
         
         self.available_versions = {}
@@ -49,7 +50,7 @@ class MainWindow:
         self.sync_controller = None
         
         for var in [self.wow_path, self.git_repo_url, self.sync_config_wtf,
-                   self.sync_retail, self.sync_classic, self.sync_classic_era, self.auto_sync]:
+                    self.sync_retail, self.sync_classic, self.sync_classic_era, self.sync_forever, self.auto_sync]:
             var.trace_add('write', lambda *args: self._auto_save())
         
         self._create_widgets()
@@ -116,6 +117,7 @@ class MainWindow:
         ttk.Checkbutton(versions_frame, text="Retail", variable=self.sync_retail).pack(side=tk.LEFT, padx=5)
         ttk.Checkbutton(versions_frame, text="Classic", variable=self.sync_classic).pack(side=tk.LEFT, padx=5)
         ttk.Checkbutton(versions_frame, text="Classic Era", variable=self.sync_classic_era).pack(side=tk.LEFT, padx=5)
+        ttk.Checkbutton(versions_frame, text="Forever", variable=self.sync_forever).pack(side=tk.LEFT, padx=5)
         
         ttk.Label(options_frame, text="Characters:").grid(row=1, column=0, sticky=tk.W, pady=2)
         select_button_frame = ttk.Frame(options_frame)
@@ -232,6 +234,7 @@ class MainWindow:
             "sync_retail": self.sync_retail.get(),
             "sync_classic": self.sync_classic.get(),
             "sync_classic_era": self.sync_classic_era.get(),
+            "sync_forever": self.sync_forever.get(),
             "auto_sync": self.auto_sync.get(),
             "selected_accounts": self.selected_accounts,
             "selected_characters": self.selected_characters,
@@ -309,7 +312,8 @@ class MainWindow:
         return {
             '_retail_': self.sync_retail.get(),
             '_classic_': self.sync_classic.get(),
-            '_classic_era_': self.sync_classic_era.get()
+            '_classic_era_': self.sync_classic_era.get(),
+            '_forever_': self.sync_forever.get()
         }
     @async_handler
     async def _auto_pull(self):
