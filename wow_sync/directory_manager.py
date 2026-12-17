@@ -61,7 +61,7 @@ class DirectoryManager:
     def get_sync_paths(self, enabled_versions: Dict[str, bool]) -> List[Tuple[str, Path, str]]:
         paths_to_sync = []
         
-        for version in ['_retail_', '_classic_', '_classic_era_']:
+        for version in ['_retail_', '_classic_', '_classic_era_', '_forever_']:
             if not enabled_versions.get(version, False):
                 continue
             
