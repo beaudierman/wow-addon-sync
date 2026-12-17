@@ -3,7 +3,8 @@ from pathlib import Path
 VERSION_MAP = {
     '_retail_': 'Retail',
     '_classic_': 'Classic',
-    '_classic_era_': 'Classic Era'
+    '_classic_era_': 'Classic Era',
+    '_forever_': 'Forever'
 }
 
 ICON_DIR = Path(__file__).parent.parent / "icons"
